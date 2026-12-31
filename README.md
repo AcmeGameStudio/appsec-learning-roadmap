@@ -45,8 +45,8 @@
 
 ```mermaid
 flowchart LR
-    S0["阶段 0：安全地基<br/>HTTP/HTTPS · Linux · 后端视角"] --> S1["阶段 1：Web 安全核心<br/>高频漏洞原理 + 官方靶场"]
-    S1 --> S2["阶段 2：完整评估闭环<br/>信息梳理 -> 验证 -> 复盘报告"]
+    S0["阶段 0：安全地基（协议 · Linux · 后端视角）"] --> S1["阶段 1：Web 安全核心（高频漏洞 + 靶场）"]
+    S1 --> S2["阶段 2：完整评估闭环（梳理 → 验证 → 报告）"]
     S2 --> S3A["方向 A：Web 深度 + .NET 代码审计"]
     S2 --> S3B["方向 B：Windows / AD 内网安全"]
     S2 --> S3C["方向 C：底层与二进制安全研究"]
@@ -79,10 +79,10 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["1. 信息梳理<br/>开放端口 / 服务版本 / 接口目录"] --> B["2. 攻击面分析<br/>输入点 / 认证边界 / 核心业务流"]
-    B --> C["3. 定向验证<br/>手工核验假设，排除误报"]
-    C --> D["4. 影响面评估<br/>配置核查与最小权限边界分析"]
-    D --> E["5. 复盘与报告<br/>复现步骤 + 根因 + 修复代码"]
+    A["1. 信息梳理：开放端口 / 服务版本 / 接口目录"] --> B["2. 攻击面分析：输入点 / 认证边界 / 核心业务流"]
+    B --> C["3. 定向验证：手工核验假设，排除误报"]
+    C --> D["4. 影响面评估：配置核查与最小权限边界分析"]
+    D --> E["5. 复盘与报告：复现步骤 + 根因 + 修复代码"]
 ```
 
 - **过程**：[TryHackMe](https://tryhackme.com/)（引导过渡）→ Hack The Box（独立整机实战）→ Vulhub（历史 CVE 原理复现）。
@@ -118,11 +118,11 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant B as 独立测试浏览器
-    participant P as Burp Proxy (127.0.0.1:8080)
-    participant S as 本地 Juice Shop (localhost:3000)
-    B->>P: 发起请求（已配置代理）
+    participant P as Burp 本地代理
+    participant S as 本地 Juice Shop
+    B->>P: 发起请求（代理指向 127.0.0.1 8080）
     Note over P: Intercept / HTTP History 记录完整报文
-    P->>S: 转发请求至本地靶场
+    P->>S: 转发请求至本地靶场（localhost 3000）
     S-->>P: 返回响应头与响应体
     P-->>B: 回传给浏览器渲染
 ```
